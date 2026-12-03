@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+body{font:13px system-ui,sans-serif;width:330px;margin:12px;color:#222}
+h3{margin:0 0 8px;font-size:15px}
+label{display:block;margin:4px 0}
+button{width:100%;margin:4px 0;padding:6px;cursor:pointer}
+#list{max-height:220px;overflow:auto;font-size:12px;margin-top:6px}
+#list div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#555}
+.muted{color:#888;font-size:12px}
+hr{border:0;border-top:1px solid #ddd;margin:10px 0}
+</style></head>
+<body>
+<h3>Tab Keeper</h3>
+<label><input type="checkbox" id="dedupeWindows"> Auto-close duplicate windows <span class="muted">(after 1 min with no new windows)</span></label>
+<label><input type="checkbox" id="dedupeNewTabs"> Auto-close a new tab if that page is already open</label>
+<label><input type="checkbox" id="ignoreHash"> Ignore <code>#anchor</code> when comparing URLs</label>
+<label><input type="checkbox" id="ignoreQuery"> Ignore <code>?query</code> when comparing URLs</label>
+<hr>
+<button id="closeWins">Close duplicate windows now</button>
+<button id="closeTabs">Close duplicate tabs now</button>
+<button id="restore">Restore from a saved snapshot…</button>
+<button id="lost">Find lost pages…</button>
+<div id="status" class="muted"></div>
+<div id="list"></div>
+<hr>
+<div class="muted" id="count"></div>
+<script src="popup.js"></script>
+</body></html>
