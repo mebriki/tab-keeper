@@ -118,7 +118,7 @@ user timer; on macOS they use a launchd agent.
 ## Install
 
 ```sh
-git clone https://github.com/<you>/tab-keeper.git ~/tab-keeper
+git clone https://github.com/mebriki/tab-keeper.git ~/tab-keeper
 cd ~/tab-keeper
 ./install.sh
 ```
