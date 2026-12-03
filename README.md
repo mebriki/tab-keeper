@@ -11,8 +11,8 @@
 
 ---
 
-If you keep dozens of windows open so you don't lose what you were doing, you've probably
-run into these:
+If you keep dozens of tabs open because they're worth coming back to, and bookmarks are
+better for reference sites than for "read this later", you've probably run into these:
 
 - **Bookmarks only save the page a tab is showing.** The pages that led there, everything
   under the Back button, aren't saved.
@@ -131,7 +131,7 @@ The same check from the terminal:
 
 | | Status |
 |---|---|
-| Linux + Google Chrome | Tested daily |
+| Linux (Ubuntu) + Google Chrome | Tested daily |
 | Linux + Chromium / Brave / Edge | Should work (same file format), not yet tested |
 | macOS | Supported by the installer, not yet tested |
 | Windows | Not supported yet |
