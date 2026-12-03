@@ -22,16 +22,16 @@ async function refresh() {
   $("list").innerHTML = "";
   const head = (text) => {
     const h = document.createElement("b");
+    h.className = "group";
     h.textContent = text;
-    h.style.display = "block";
-    h.style.marginTop = "6px";
     $("list").appendChild(h);
   };
   const row = (t, note) => {
-    const d = document.createElement("div");
+    const d = document.createElement("button");
+    d.type = "button";
+    d.className = "item";
     d.textContent = (t.title || t.url) + (note ? ` — ${note}` : "");
-    d.title = t.url + (t.own ? "\n\nPages only this tab has:\n" + t.own.join("\n") : "");
-    d.style.cursor = "pointer";
+    d.title = "Go to this tab\n" + t.url + (t.own ? "\n\nPages only this tab has:\n" + t.own.join("\n") : "");
     d.onclick = async () => {
       const tab = await chrome.tabs.update(t.id, { active: true });
       chrome.windows.update(tab.windowId, { focused: true });

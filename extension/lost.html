@@ -1,44 +1,44 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Tab Keeper — Lost pages</title>
-<style>
-body{font:14px/1.45 system-ui,sans-serif;max-width:1000px;margin:20px auto;padding:0 16px;color:#222}
-h1{font-size:20px;margin:0 0 4px}
-.muted{color:#777;font-size:12px}
-.bar{position:sticky;top:0;background:#fff;padding:10px 0;border-bottom:1px solid #ddd;z-index:1}
-.bar label{margin-right:14px}
-button{padding:6px 12px;cursor:pointer}
-button.primary{background:#1a56c4;color:#fff;border:0;border-radius:4px}
-.page{border-bottom:1px solid #eee;padding:6px 0}
-.page.minor{opacity:.6}
-.page a{color:#1a56c4;text-decoration:none}
-.page .url{color:#888;font-size:12px;word-break:break-all;margin-left:24px}
-.page details{margin-left:24px;font-size:12px;color:#666}
-.page details div.cur{font-weight:700;color:#222}
-.page details div.gone{color:#a12}
-.tag{font-size:11px;padding:0 5px;border-radius:3px;background:#eee;color:#555;margin-left:6px}
-#msg{margin:16px 0}
-</style></head>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tab Keeper · Lost pages</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="theme.css">
+</head>
 <body>
-<h1>Lost pages</h1>
-<div class="muted">Pages saved in your backup snapshots that are no longer open, and no longer in
-any open tab's back/forward history, in this Chrome profile.</div>
-<div class="bar">
-  <span id="who" class="muted"></span><br>
-  Look at:
-  <select id="days">
-    <option value="1">last 24 hours</option>
-    <option value="7" selected>last 7 days</option>
-    <option value="30">last 30 days</option>
-    <option value="">all snapshots</option>
-  </select>
-  <label><input type="checkbox" id="minor"> Show logins, sign-ins and searches</label>
-  <button id="run">Check again</button><br>
-  <button id="all">Select all shown</button>
-  <button id="none">Select none</button>
-  <button class="primary" id="open">Open selected in a new window</button>
-  <span id="count" class="muted"></span>
+<header class="page-head">
+  <div class="inner brand">
+    <img src="icons/icon128.png" alt="">
+    <div>
+      <h1>Lost pages</h1>
+      <p class="sub">Pages in your snapshots that are no longer open, and no longer behind any tab's Back or Forward button, in this profile.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="row"><span id="who" class="muted"></span></div>
+    <div class="row">
+      <label>Look at
+        <select id="days">
+          <option value="1">last 24 hours</option>
+          <option value="7" selected>last 7 days</option>
+          <option value="30">last 30 days</option>
+          <option value="">all snapshots</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="minor"><span>Show logins, sign-ins and searches</span></label>
+      <button id="run">Check again</button>
+    </div>
+    <div class="row actions">
+      <button id="all">Select all shown</button>
+      <button id="none">Select none</button>
+      <button class="primary" id="open">Open selected in a new window</button>
+      <span id="count" class="muted"></span>
+    </div>
+  </div>
+  <div id="msg" role="status"></div>
+  <div id="list" class="pages"></div>
 </div>
-<div id="msg"></div>
-<div id="list"></div>
 <script src="lost.js"></script>
 </body></html>

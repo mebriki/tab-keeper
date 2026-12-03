@@ -1,29 +1,42 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8">
-<style>
-body{font:13px system-ui,sans-serif;width:330px;margin:12px;color:#222}
-h3{margin:0 0 8px;font-size:15px}
-label{display:block;margin:4px 0}
-button{width:100%;margin:4px 0;padding:6px;cursor:pointer}
-#list{max-height:220px;overflow:auto;font-size:12px;margin-top:6px}
-#list div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#555}
-.muted{color:#888;font-size:12px}
-hr{border:0;border-top:1px solid #ddd;margin:10px 0}
-</style></head>
-<body>
-<h3>Tab Keeper</h3>
-<label><input type="checkbox" id="dedupeWindows"> Auto-close duplicate windows <span class="muted">(after 1 min with no new windows)</span></label>
-<label><input type="checkbox" id="dedupeNewTabs"> Auto-close a new tab if that page is already open</label>
-<label><input type="checkbox" id="ignoreHash"> Ignore <code>#anchor</code> when comparing URLs</label>
-<label><input type="checkbox" id="ignoreQuery"> Ignore <code>?query</code> when comparing URLs</label>
-<hr>
-<button id="closeWins">Close duplicate windows now</button>
-<button id="closeTabs">Close duplicate tabs now</button>
-<button id="restore">Restore from a saved snapshot…</button>
-<button id="lost">Find lost pages…</button>
-<div id="status" class="muted"></div>
-<div id="list"></div>
-<hr>
-<div class="muted" id="count"></div>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tab Keeper</title>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body class="popup">
+<header>
+  <div class="brand">
+    <img src="icons/icon128.png" alt="">
+    <div>
+      <h1>Tab Keeper</h1>
+      <p class="sub">Every tab, and the pages behind it, kept safe.</p>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="card settings" aria-labelledby="settings-title">
+    <h2 class="section-title" id="settings-title">Automatic</h2>
+    <label class="check"><input type="checkbox" id="dedupeWindows"><span>Close duplicate windows <span class="muted">(after 1 min with no new windows)</span></span></label>
+    <label class="check"><input type="checkbox" id="dedupeNewTabs"><span>Close a new tab if that page is already open</span></label>
+    <h2 class="section-title" style="margin-top: 6px">Compare URLs</h2>
+    <label class="check"><input type="checkbox" id="ignoreHash"><span>Ignore <code>#anchor</code></span></label>
+    <label class="check"><input type="checkbox" id="ignoreQuery"><span>Ignore <code>?query</code></span></label>
+  </section>
+
+  <div class="actions">
+    <button id="closeTabs" class="full">Close duplicate tabs now</button>
+    <button id="closeWins" class="full">Close duplicate windows now</button>
+    <button id="restore" class="primary">Restore…</button>
+    <button id="lost" class="primary">Find lost pages…</button>
+  </div>
+
+  <div id="status" class="muted"></div>
+  <div id="list"></div>
+
+  <footer>
+    <span class="muted" id="count"></span>
+    <a class="muted" href="https://github.com/mebriki/tab-keeper" target="_blank">GitHub</a>
+  </footer>
+</main>
 <script src="popup.js"></script>
 </body></html>

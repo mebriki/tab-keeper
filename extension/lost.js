@@ -42,18 +42,22 @@ function render() {
   list.innerHTML = "";
   for (const p of pages) {
     const div = document.createElement("div");
-    div.className = "page" + (p.minor ? " minor" : "");
+    div.className = "page card" + (p.minor ? " minor" : "");
     const cb = document.createElement("input");
     cb.type = "checkbox";
     cb.className = "pick";
     cb.value = p.url;
     cb.onchange = count;
+    cb.setAttribute("aria-label", "Select " + (p.title || p.url));
     const a = document.createElement("a");
     a.href = p.url;
     a.target = "_blank";
     a.textContent = p.title || p.url;
-    div.append(cb, " ", a, tag("last seen " + p.last_seen.replace("_", " ").replace(/-(\d\d)-(\d\d)$/, ":$1")));
-    if (p.minor) div.append(tag("login/search"));
+    const head = document.createElement("div");
+    head.className = "title-row";
+    head.append(cb, a, tag("last seen " + p.last_seen.replace("_", " ").replace(/-(\d\d)-(\d\d)$/, ":$1")));
+    if (p.minor) head.append(tag("login/search", "minor"));
+    div.append(head);
     const url = document.createElement("div");
     url.className = "url";
     url.textContent = p.url;
@@ -66,8 +70,8 @@ function render() {
     const lostSet = new Set(report.pages.map((x) => x.url));
     p.tab.history.forEach((h, i) => {
       const row = document.createElement("div");
-      if (i === p.tab.current_index) row.className = "cur";
-      else if (lostSet.has(h.url)) row.className = "gone";
+      row.className = "h" + (i === p.tab.current_index ? " cur" : lostSet.has(h.url) ? " gone" : "") +
+        (h.url === p.url ? " this" : "");
       const l = document.createElement("a");
       l.href = h.url;
       l.target = "_blank";
@@ -83,9 +87,9 @@ function render() {
   count();
 }
 
-function tag(text) {
+function tag(text, cls = "") {
   const s = document.createElement("span");
-  s.className = "tag";
+  s.className = "tag " + cls;
   s.textContent = text;
   return s;
 }

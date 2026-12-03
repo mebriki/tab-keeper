@@ -56,11 +56,12 @@ function render() {
   p.windows.forEach((w, wi) => {
     const missing = w.tabs.filter((t) => !openNow.has(t.url)).length;
     const d = document.createElement("details");
-    d.className = "win" + (missing === 0 ? " allopen" : "");
+    d.className = "win card" + (missing === 0 ? " allopen" : "");
     d.open = missing > 0 && missing <= 30;
     const s = document.createElement("summary");
     const wcb = document.createElement("input");
     wcb.type = "checkbox";
+    wcb.setAttribute("aria-label", `Select all tabs in window ${wi + 1}`);
     wcb.onclick = (e) => {
       e.stopPropagation();
       d.querySelectorAll("input.t").forEach((c) => (c.checked = wcb.checked));
@@ -81,6 +82,7 @@ function render() {
       cb.dataset.w = wi;
       cb.dataset.t = ti;
       cb.onchange = updateSummary;
+      cb.setAttribute("aria-label", "Select " + (t.title || t.url));
       const a = document.createElement("a");
       a.href = t.url;
       a.target = "_blank";
@@ -94,14 +96,14 @@ function render() {
         const h = document.createElement("div");
         h.className = "hist";
         h.textContent = "history: ";
-        t.history.forEach((x, i) => {
-          if (i === t.current_index) return;
+        t.history.filter((_, i) => i !== t.current_index).forEach((x, n) => {
           const l = document.createElement("a");
           l.href = x.url;
           l.target = "_blank";
           l.textContent = (x.title || x.url).slice(0, 40);
           l.title = x.url;
-          h.append(l, " · ");
+          if (n) h.append(" · ");
+          h.append(l);
         });
         d.appendChild(h);
       }
@@ -175,8 +177,13 @@ async function restore() {
 
 $("file").onchange = (e) => e.target.files[0] && load(e.target.files[0]);
 const drop = $("drop");
-drop.ondragover = (e) => e.preventDefault();
-drop.ondrop = (e) => { e.preventDefault(); e.dataTransfer.files[0] && load(e.dataTransfer.files[0]); };
+drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = (e) => {
+  e.preventDefault();
+  drop.classList.remove("over");
+  e.dataTransfer.files[0] && load(e.dataTransfer.files[0]);
+};
 $("profile").onchange = render;
 $("onlyMissing").onchange = render;
 $("selNone").onclick = () => { document.querySelectorAll("input[type=checkbox].t").forEach((c) => (c.checked = false)); updateSummary(); };

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tab Keeper",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Keeps every tab's back/forward history safe: history-aware duplicate closing, restore from snapshots, and a lost-pages finder.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw84KZsoCxFypapU7FffZy3devxkbdLxp3y9LPxuiQToQpzIBtqnjywK0hpUMsO3R8lsFkq7hCn3i1vh24ij+JPxXMAQxL98Q3zsmd4o+Haf10I4BlUHuGXM7sqO68AnuCqVajQswk3WOU8lJ6oAmpxD57PP27i9/7sHUoUwzARLuF4IH4i57XEvUCxgXGEC9Ogq1nYplviyi5ANvQjImOIppRhsHSjXmFlmyCuasWmZ8c3v4j6jbwjiGY8fc3N3Fa2ocUSZEUpU87k38QFZmGOQ+E4fCFf1eUYssnlRorC8o/+RwL53WU7JiP9yf+KzH9UNe6iBhqb4Jt+AwChAIXwIDAQAB",
   "permissions": [

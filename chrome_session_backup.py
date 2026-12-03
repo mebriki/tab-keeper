@@ -279,24 +279,45 @@ def render_html(profiles, stamp):
     e = html.escape
     n_win = sum(len(p["windows"]) for p in profiles)
     n_tab = sum(len(w["tabs"]) for p in profiles for w in p["windows"])
-    parts = [f"""<!DOCTYPE html><html><head><meta charset="utf-8">
-<title>Chrome session {e(stamp)}</title>
+    parts = [f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab Keeper · sessions {e(stamp)}</title>
 <style>
-body{{font:14px/1.45 system-ui,sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;color:#222}}
-h1{{font-size:20px}} h2{{font-size:17px;margin-top:32px;border-bottom:1px solid #ddd}}
-details.win{{margin:10px 0;border:1px solid #ddd;border-radius:6px;padding:6px 10px}}
-summary{{cursor:pointer;font-weight:600}}
-ol{{margin:4px 0 8px}} li.tab{{margin:4px 0}}
-a{{color:#1a56c4;text-decoration:none}} a:hover{{text-decoration:underline}}
-.hist{{font-size:12px;color:#666;margin-left:14px}} .hist .cur{{font-weight:700;color:#222}}
-.url{{color:#888;font-size:12px;word-break:break-all}}
-button{{margin-left:8px;font-size:12px}}
-input#q{{width:100%;padding:6px;font-size:14px;margin:8px 0}}
+:root{{--deep:#123B37;--tab-light:#99E2D8;--amber:#F59E0B;--bg:#F4FAF9;--surface:#FFFFFF;--surface-2:#E8F5F3;
+--border:#CFE6E2;--text:#123B37;--muted:#4E6B67;--primary:#0F766E;--on-primary:#FFFFFF;color-scheme:light}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#0C1A18;--surface:#13272A;--surface-2:#183330;--border:#24443F;
+--text:#E3F2EF;--muted:#9DBBB6;--primary:#2DD4BF;--on-primary:#062B27;color-scheme:dark}}}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}}
+a{{color:var(--primary);text-decoration:none}} a:hover{{text-decoration:underline}}
+header{{background:var(--deep);color:#fff}}
+header .inner{{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;gap:14px;align-items:center}}
+header h1{{margin:0;font-size:20px}} header p{{margin:2px 0 0;color:var(--tab-light);font-size:13px}}
+.wrap{{max-width:1100px;margin:0 auto;padding:12px 20px 40px}}
+.search{{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0}}
+input#q{{width:100%;padding:9px 12px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px}}
+input#q:focus-visible,button:focus-visible{{outline:2px solid var(--amber);outline-offset:2px}}
+h2{{font-size:16px;margin:28px 0 8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}}
+h2 small{{color:var(--muted);font-weight:400;font-size:12px}}
+details.win{{margin:8px 0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 14px}}
+summary{{cursor:pointer;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}}
+ol{{margin:6px 0 8px;padding-left:22px}} li.tab{{margin:6px 0}}
+.url{{color:var(--muted);font-size:12px;word-break:break-all}}
+.hist{{font-size:12px;margin:4px 0 0 4px}}
+.hist div{{padding:1px 0 1px 10px;border-left:2px solid var(--border)}}
+.hist div a{{color:var(--muted)}}
+.hist .cur{{border-left-color:var(--amber)}} .hist .cur a{{color:var(--text);font-weight:700}}
+.tag{{display:inline-block;font-size:11px;font-weight:600;padding:0 7px;border-radius:999px;background:var(--surface-2);color:var(--muted);margin-left:6px}}
+button{{font:inherit;font-size:12px;font-weight:600;padding:4px 12px;border-radius:8px;cursor:pointer;
+background:var(--primary);color:var(--on-primary);border:1px solid var(--primary)}}
 </style></head><body>
-<h1>Chrome session snapshot — {e(stamp)}</h1>
-<p>{len(profiles)} profiles · {n_win} windows · {n_tab} tabs.
-Grey lines under a tab are its back/forward history (the bold one is the page that was showing).</p>
-<input id="q" placeholder="Filter by title or URL…">
+<header><div class="inner">
+<svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0D9488"/><rect x="16" y="11" width="40" height="31" rx="5" fill="#99E2D8"/><rect x="8" y="16" width="19" height="10" rx="3" fill="#fff"/><rect x="8" y="22" width="44" height="32" rx="5" fill="#fff"/><path d="M18 38 H42" stroke="#123B37" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="38" r="4.8" fill="#123B37"/><circle cx="29.5" cy="38" r="4.8" fill="#123B37"/><circle cx="42" cy="38" r="6.2" fill="#F59E0B"/></svg>
+<div><h1>Tab Keeper · {e(stamp.replace("_", " "))}</h1>
+<p>{len(profiles)} profiles · {n_win} windows · {n_tab} tabs. The lines under a tab are its back/forward history; the amber one is the page it was showing.</p></div>
+</div></header>
+<div class="wrap">
+<div class="search"><input id="q" placeholder="Filter by title or URL…" aria-label="Filter by title or URL"></div>
 """]
     for p in profiles:
         email = f" &lt;{e(p['profile_email'])}&gt;" if p.get("profile_email") else ""
@@ -309,7 +330,7 @@ Grey lines under a tab are its back/forward history (the bold one is the page th
                          f"<button onclick='openAll({e(urls)})'>Open all tabs</button></summary><ol>")
             for t in w["tabs"]:
                 parts.append(f"<li class='tab'><a href='{e(t['url'])}' target='_blank'>{e(t['title'] or t['url'])}</a>"
-                             f"{' 📌' if t['pinned'] else ''}{' ['+e(t['group'])+']' if t['group'] else ''}"
+                             f"{'<span class=tag>pinned</span>' if t['pinned'] else ''}{'<span class=tag>'+e(t['group'])+'</span>' if t['group'] else ''}"
                              f"<div class='url'>{e(t['url'])}</div>")
                 if len(t["history"]) > 1:
                     parts.append("<div class='hist'>")
@@ -320,7 +341,7 @@ Grey lines under a tab are its back/forward history (the bold one is the page th
                     parts.append("</div>")
                 parts.append("</li>")
             parts.append("</ol></details>")
-    parts.append("""<script>
+    parts.append("""</div><script>
 function openAll(u){ if(u.length>15&&!confirm('Open '+u.length+' tabs?'))return; u.forEach(x=>window.open(x,'_blank')); }
 document.getElementById('q').addEventListener('input',ev=>{
   const q=ev.target.value.toLowerCase();
@@ -416,7 +437,7 @@ def _skip(url):
 
 
 def live_profile_dir(chrome_dir, profile):
-    """profile may be a folder name ('Profile 19') or an account email."""
+    """profile may be a folder name ('Profile 1') or an account email."""
     if os.path.isdir(os.path.join(chrome_dir, profile)):
         return profile
     for pid, (_, email) in profile_names(chrome_dir).items():
@@ -509,7 +530,7 @@ def main():
     ap.add_argument("--list", action="store_true", help="list saved snapshots")
     ap.add_argument("--lost", metavar="PROFILE",
                     help="list pages saved in snapshots but no longer in any open tab's history; "
-                         "PROFILE is a folder name like 'Profile 19' or an account email")
+                         "PROFILE is a folder name like 'Profile 1' or an account email")
     ap.add_argument("--days", type=float, help="with --lost: only look at the last N days of snapshots")
     ap.add_argument("--all", action="store_true", help="with --lost: include logins and searches")
     ap.add_argument("--keep-days", type=int, default=60, help="delete snapshots older than N days (0 = never)")

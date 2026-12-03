@@ -29,6 +29,18 @@ every tab's full navigation history in its own session files. Tab Keeper keeps c
 those files that the browser never overwrites, and uses them to make duplicate closing and
 restoring safe.
 
+<p align="center">
+  <img src="docs/screenshots/latest.png" width="820"
+       alt="The latest.html backup page: a window's tabs, each with its back/forward history listed underneath and the page it was showing marked in amber">
+  <br><sub>Every saved tab with the pages behind it. The amber line is the page the tab was showing.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/popup.png" width="300" alt="The Tab Keeper popup listing which duplicate tabs will close and which are kept because they have their own history">
+</p>
+
+<sub>All screenshots use made-up demo data. Regenerate them with `docs/screenshots/make.sh`.</sub>
+
 ## What it does that other tools don't
 
 As far as we know, these features aren't available elsewhere. Please open an issue if you
@@ -62,6 +74,9 @@ another copy only if every page in that copy's history is also in the kept copy'
 A copy with history of its own stays open, and the popup shows which pages only it has. If a
 tab's history can't be read, that tab is never closed.
 
+In the popup above, two duplicates are safe to close. The "Coroutines and Tasks" copy is kept,
+because it has 2 pages behind its Back button that the other copy doesn't.
+
 ### 3. Duplicate windows closed safely
 When a window has exactly the same tabs as an older window, which usually means a double
 restore, the newer copy is closed. This waits until **no new window has opened for 60
@@ -77,12 +92,16 @@ or a link opened from another tab), which have no history of their own yet. Tabs
 browsed around in are never closed automatically.
 
 ### 5. Restore from any snapshot
-**Restore from a saved snapshot…** opens a page where you pick a snapshot file and choose
+The popup's **Restore…** button opens a page where you pick a snapshot file and choose
 windows or tabs to bring back. It works even after the recently-closed list is gone.
 - The profile is matched by account email.
 - Tabs that are already open are hidden, and **Select all missing** picks everything else.
 - Each window comes back as its own window.
 - Restored tabs are unloaded right after they open, so they don't use memory until you click them.
+
+<p align="center">
+  <img src="docs/screenshots/restore.png" width="820" alt="The Restore page: a snapshot's windows with the tabs that aren't open now selected, ready to restore">
+</p>
 
 ### 6. Lost pages finder
 **Find lost pages…** compares your snapshots with what's open now and lists pages that are
@@ -91,6 +110,10 @@ no longer open **anywhere, not even behind a Back button**.
 - Logins, sign-ins and searches are hidden unless you ask for them.
 - Each page shows the tab it was in, with that tab's full history.
 - Tick pages and reopen them in one click.
+
+<p align="center">
+  <img src="docs/screenshots/lost-pages.png" width="820" alt="The Lost pages page: pages that are no longer open anywhere, each with the history of the tab it was in">
+</p>
 
 The same check from the terminal:
 
@@ -102,6 +125,7 @@ The same check from the terminal:
 - **Local only.** No account, no server, no analytics. Nothing leaves your computer.
 - **Multi-profile and multi-browser.** Every profile of Chrome, Chromium, Brave and Edge is
   backed up.
+- **Light and dark.** All pages follow your system's light or dark theme.
 
 ## Requirements
 
@@ -154,11 +178,13 @@ so if you move it, run `./install.sh` again.
 | `./chrome_session_backup.py --file PATH` | Print one session file as JSON |
 
 Popup settings:
-- **Auto-close duplicate windows** (on)
-- **Auto-close a new tab if that page is already open** (on)
-- **Ignore `#anchor`** (off). It's off because Gmail and many web apps keep the real page
-  after the `#`.
-- **Ignore `?query`** (off)
+- **Automatic**
+  - **Close duplicate windows** (on)
+  - **Close a new tab if that page is already open** (on)
+- **Compare URLs**
+  - **Ignore `#anchor`** (off). It's off because Gmail and many web apps keep the real page
+    after the `#`.
+  - **Ignore `?query`** (off)
 
 To keep snapshots somewhere else, set `TABKEEPER_BACKUP_DIR`.
 
@@ -248,7 +274,9 @@ tabkeeper_history_host.py    native-messaging helper (tab history, lost pages)
 tabkeeper_history_host.sh    launcher the browser starts
 install.sh / uninstall.sh
 extension/                   the browser extension (Manifest V3, no dependencies)
+extension/theme.css          shared look for the popup and pages (light + dark)
 docs/                        logo (SVG + PNG)
+docs/screenshots/            README screenshots, demo data, make.sh to regenerate them
 ```
 
 ## Contributing
