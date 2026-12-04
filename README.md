@@ -50,17 +50,17 @@ session files instead.
 
 | | Chrome built-in | [OneTab](https://chromewebstore.google.com/detail/chphlpgkkbolifaimnlloiipkdnihall) | [Session Buddy](https://chromewebstore.google.com/detail/edacconmaakjimmfgnblocblbcdcpbko) | [Tab Session Manager](https://github.com/sienori/Tab-Session-Manager) | [Tabs Outliner](https://chromewebstore.google.com/detail/eggkanocgddhmamlbiijnphhppkpkmkl) | [Duplicate Tabs Closer](https://chromewebstore.google.com/detail/gnmdbogfankgjepgglmmfmbnimcmcjle) | **Tab Keeper** |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Saves each tab's **back/forward history** | last session only | — | — | — | ? | — | ✓ |
-| Saves automatically | ✓ | — (manual) | ✓ | ✓ | ✓ | — | ✓ every 5 min |
-| Keeps older snapshots | — | saved lists | ✓ | ✓ | paid backups | — | ✓ 60 days |
-| Closes duplicate tabs | — | ? | — | ? | — | ✓ by URL or title | ✓ |
-| …**only when no history would be lost** | — | — | — | — | — | — | ✓ |
-| Handles duplicate windows from a double restore | — | ? | ? | ? | ? | ? | ✓ |
-| Finds pages no longer open **anywhere** | — | — | search past tabs | — | search closed tabs | — | ✓ |
-| Open source | ✓ (Chromium) | — | — | ✓ | — | ✓ | ✓ |
-| Installs from the Chrome Web Store, any OS | built in | ✓ | ✓ | ✓ | ✓ | ✓ | — (Linux, macOS; install script) |
+| Saves each tab's **back/forward history** | 🟡 last session only | ❌ | ❌ | ❌ | ❔ | ❌ | ✅ |
+| Saves automatically | ✅ | ❌ (manual) | ✅ | ✅ | ✅ | ❌ | ✅ every 5 min |
+| Keeps older snapshots | ❌ | 🟡 saved lists | ✅ | ✅ | 🟡 paid backups | ❌ | ✅ 60 days |
+| Closes duplicate tabs | ❌ | ❔ | ❌ | ❔ | ❌ | ✅ by URL or title | ✅ |
+| …**only when no history would be lost** | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Handles duplicate windows from a double restore | ❌ | ❔ | ❔ | ❔ | ❔ | ❔ | ✅ |
+| Finds pages no longer open **anywhere** | ❌ | ❌ | 🟡 search past tabs | ❌ | 🟡 search closed tabs | ❌ | ✅ |
+| Open source | ✅ (Chromium) | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ |
+| Installs from the Chrome Web Store, any OS | ✅ built in | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 Linux, macOS; install script |
 
-<sub>✓ yes · — no · ? not documented. Based on each tool's store listing and documentation
+<sub>✅ yes · 🟡 partly · ❌ no · ❔ not documented. Based on each tool's store listing and documentation
 as of December 2026. If something here is wrong or out of date, please open an issue.</sub>
 
 The tools above are good at what they do, and Tab Keeper can run alongside them: they
