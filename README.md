@@ -73,8 +73,11 @@ in the background and saves a new snapshot only when something changed.
 - `~/ChromeSessionBackups/latest.html` is a searchable page of everything that's open now.
   Each tab's earlier pages are listed under it as clickable links, and each window has an
   **Open all tabs** button.
-- Older snapshots are kept as compressed JSON, about 100 KB each. Every snapshot is kept for
-  3 days, then one per day for 60 days.
+- Older snapshots are kept as compressed JSON, typically 50–100 KB each, and thinned
+  automatically (see [Snapshots and disk space](#snapshots-and-disk-space)):
+  - every snapshot from the last 3 days, so you can go back to any 5-minute point;
+  - then the last snapshot of each day, up to 60 days;
+  - anything older is deleted.
 - Each profile is labelled with its **account email**, so profiles that share a name, like
   "John" and "John", are easy to tell apart.
 
@@ -198,6 +201,32 @@ Popup settings:
   - **Ignore `?query`** (off)
 
 To keep snapshots somewhere else, set `TABKEEPER_BACKUP_DIR`.
+
+### Snapshots and disk space
+
+The folder doesn't keep growing. Recent snapshots are kept in full and older ones are thinned
+to one per day:
+
+| Age | What's kept |
+|---|---|
+| Last 3 days | Every snapshot (at most one per 5 minutes, and only when something changed) |
+| 3 to 60 days | The last snapshot of each day |
+| Over 60 days | Nothing; deleted automatically |
+
+That's at most about 920 snapshots, and usually far fewer, because nothing is saved while
+your tabs don't change. In practice the folder takes **10–50 MB** and stops growing after
+60 days. Each run takes a fraction of a second.
+
+To keep fewer days, add `--keep-days N` to the background job (`--keep-days 0` never
+deletes anything):
+- **Linux:** add it to the end of the `ExecStart=` line in
+  `~/.config/systemd/user/chrome-session-backup.service`, then run
+  `systemctl --user daemon-reload`.
+- **macOS:** add `<string>--keep-days</string><string>N</string>` inside `ProgramArguments`
+  in `~/Library/LaunchAgents/com.tabkeeper.backup.plist`, then run
+  `launchctl unload` and `launchctl load` on that file.
+
+Re-running `./install.sh` resets the job to the default of 60 days.
 
 ## How it works
 
