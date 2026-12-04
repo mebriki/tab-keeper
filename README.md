@@ -41,19 +41,30 @@ restoring safe.
 
 <sub>All screenshots use made-up demo data. Regenerate them with `docs/screenshots/make.sh`.</sub>
 
-## What it does that other tools don't
+## How it compares
 
-As far as we know, these features aren't available elsewhere. Please open an issue if you
-know a tool that does them.
+Chrome keeps each tab's back/forward history when it restores your last session, but only
+for that one session. Extensions can't read that history, so extension-based session
+managers save only the page each tab is showing. Tab Keeper reads it from the browser's own
+session files instead.
 
-| | Typical session managers | Typical duplicate closers | **Tab Keeper** |
-|---|:-:|:-:|:-:|
-| Saves the page each tab is showing | ✓ | — | ✓ |
-| Saves each tab's **back/forward history** | — | — | ✓ |
-| Snapshots survive browser crashes and reboots | sometimes | — | ✓ (saved outside the browser) |
-| Closes duplicates **only when no history would be lost** | — | — | ✓ |
-| Finds pages that dropped out of your history ("lost pages") | — | — | ✓ |
-| Safe while you're pressing Ctrl+Shift+T | — | rarely | ✓ |
+| | Chrome built-in | [OneTab](https://chromewebstore.google.com/detail/chphlpgkkbolifaimnlloiipkdnihall) | [Session Buddy](https://chromewebstore.google.com/detail/edacconmaakjimmfgnblocblbcdcpbko) | [Tab Session Manager](https://github.com/sienori/Tab-Session-Manager) | [Tabs Outliner](https://chromewebstore.google.com/detail/eggkanocgddhmamlbiijnphhppkpkmkl) | [Duplicate Tabs Closer](https://chromewebstore.google.com/detail/gnmdbogfankgjepgglmmfmbnimcmcjle) | **Tab Keeper** |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Saves each tab's **back/forward history** | last session only | — | — | — | ? | — | ✓ |
+| Saves automatically | ✓ | — (manual) | ✓ | ✓ | ✓ | — | ✓ every 5 min |
+| Keeps older snapshots | — | saved lists | ✓ | ✓ | paid backups | — | ✓ 60 days |
+| Closes duplicate tabs | — | ? | — | ? | — | ✓ by URL or title | ✓ |
+| …**only when no history would be lost** | — | — | — | — | — | — | ✓ |
+| Handles duplicate windows from a double restore | — | ? | ? | ? | ? | ? | ✓ |
+| Finds pages no longer open **anywhere** | — | — | search past tabs | — | search closed tabs | — | ✓ |
+| Open source | ✓ (Chromium) | — | — | ✓ | — | ✓ | ✓ |
+| Installs from the Chrome Web Store, any OS | built in | ✓ | ✓ | ✓ | ✓ | ✓ | — (Linux, macOS; install script) |
+
+<sub>✓ yes · — no · ? not documented. Based on each tool's store listing and documentation
+as of December 2026. If something here is wrong or out of date, please open an issue.</sub>
+
+The tools above are good at what they do, and Tab Keeper can run alongside them: they
+organize sessions, while Tab Keeper is a safety net for history.
 
 ### 1. History snapshots every 5 minutes
 `chrome_session_backup.py` reads the browser's own session files (read-only) and saves every
